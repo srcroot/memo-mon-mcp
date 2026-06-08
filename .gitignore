@@ -1,0 +1,8 @@
+node_modules/
+dist/
+logs/
+run/
+*.log
+.env
+.env.local
+.env.production

@@ -1,0 +1,60 @@
+{
+  "interval": "*/30 * * * * *",
+  "memory": {
+    "warnPct": 70,
+    "criticalPct": 85,
+    "actions": {
+      "dropCaches": true,
+      "killTopHogs": true,
+      "hogMemoryThresholdMB": 1200,
+      "hogMaxKill": 3,
+      "protectedCommands": ["systemd", "sshd", "memo-mon-mcp", "node"]
+    }
+  },
+  "swap": {
+    "warnPct": 50,
+    "criticalPct": 80,
+    "actions": {
+      "dropCaches": true
+    }
+  },
+  "disk": {
+    "warnPct": 70,
+    "criticalPct": 88,
+    "paths": ["/", "/tmp", "/run", "/var", "/run/media"],
+    "ignoreMounts": ["tmpfs", "devtmpfs", "overlay", "squashfs"],
+    "actions": {
+      "dockerPrune": true,
+      "pruneBuildCache": true,
+      "pruneVolumes": false,
+      "pruneStoppedContainers": true,
+      "cleanJournalDays": 7,
+      "cleanTmpDays": 3,
+      "removeOldBackupsKeep": 5,
+      "backupGlob": "/run/media/khan/Studio/Projects/srcroot/zylosync/backups/zylosync-public-schema-*.sql"
+    }
+  },
+  "loadAverage": {
+    "warnPerCpu": 1.0,
+    "criticalPerCpu": 2.5
+  },
+  "notify": {
+    "log": true,
+    "desktop": true,
+    "webhookUrl": "",
+    "cooldownSeconds": 300
+  },
+  "daemon": {
+    "pidFile": "./run/monitor.pid",
+    "logFile": "./logs/monitor.log"
+  },
+  "api": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 9876
+  },
+  "mcp": {
+    "enabled": true,
+    "sessionId": "auto"
+  }
+}
